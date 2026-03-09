@@ -6,7 +6,7 @@ public class Player1 : MonoBehaviour
 {
     public float speed;
     public float jumpForce;
-
+    public Animator animator;
     public GameObject gameOverPanel;
     public TMP_Text timerText;       // ← Texto del temporizador
 
@@ -33,6 +33,8 @@ public class Player1 : MonoBehaviour
         if (InputSystem.actions.FindAction("Jump").WasPressedThisFrame())
         {
             rb.AddForce(transform.up * jumpForce, ForceMode2D.Impulse);
+            animator.SetTrigger("jump");
+
         }
     }
 
@@ -40,6 +42,7 @@ public class Player1 : MonoBehaviour
     {
         float movX = moveAction.ReadValue<Vector2>().x;
         rb.linearVelocity = new Vector2(movX * speed, rb.linearVelocityY);
+        animator.SetFloat("movement", movX);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

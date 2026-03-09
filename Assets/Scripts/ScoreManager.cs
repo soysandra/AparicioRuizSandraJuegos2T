@@ -3,19 +3,28 @@ using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
-    public static ScoreManager instance;
+    public static ScoreManager Instance;
 
-    public TMP_Text scoreText;
-    private int score = 0;
+    public int score = 0;
+    public TextMeshProUGUI scoreText; //  referencia al texto en pantalla
 
-    void Awake()
+    private void Awake()
     {
-        instance = this;
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
     }
 
-    public void AddPoints(int amount)
+    public void AddScore(int amount)
     {
         score += amount;
+        UpdateScoreUI();
+    }
+
+    private void UpdateScoreUI()
+    {
         scoreText.text = "" + score;
     }
 }
+

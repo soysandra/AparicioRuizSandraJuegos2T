@@ -59,7 +59,9 @@ public class EnemyMove : MonoBehaviour
 
         if (other.CompareTag("DeathPoint"))
         {
+            ScoreManager.Instance.AddScore(1); // ← suma 1 punto
             Destroy(gameObject);
         }
+
     }
 }
