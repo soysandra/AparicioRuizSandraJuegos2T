@@ -25,7 +25,6 @@ public class Pow : MonoBehaviour
         foreach (EnemyMove enemy in enemies)
         {
             enemy.Stun(false);
-            enemy.ChangeDirection();
         }
     }
 }
